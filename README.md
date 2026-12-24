@@ -27,6 +27,7 @@ Add `-g` to install them for every project on your computer, and run it again to
 | [`vault-memory`](skills/vault-memory) | An assistant that remembers, in notes you own. | [Page](https://ryankwan.dev/skills/vault-memory) |
 | [`ticket-to-review`](skills/ticket-to-review) | From ticket to reviewed code, with nothing lost in chat. | [Page](https://ryankwan.dev/skills/ticket-to-review) |
 | [`pretty-report`](skills/pretty-report) | Every reply is one short report that you can check line by line. | [Page](https://ryankwan.dev/skills/pretty-report) |
+| [`holiday-mode`](skills/holiday-mode) | Go away, and come back to a prioritised report and safe fixes. | [Page](https://ryankwan.dev/skills/holiday-mode) |
 | [`skills-reminder`](skills/skills-reminder) | Finds the skills you forgot you installed, and asks before using them. | [Page](https://ryankwan.dev/skills/skills-reminder) |
 | [`skills-merger`](skills/skills-merger) | See every skill you have on one page, and merge the ones that do the same job. | [Page](https://ryankwan.dev/skills/skills-merger) |
 
