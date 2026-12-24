@@ -132,7 +132,7 @@ ${block(
   merges.map((merge) =>
     card(
       [sum(merge.skills.map((skill) => skill.id), merge.name), `<p>${text(merge.why ?? "")}</p>`],
-      `Use the skills-manager skill to merge ${and(merge.skills.map((skill) => skill.id))} into one skill called ${merge.name}.`,
+      `Use the skills-merger skill to merge ${and(merge.skills.map((skill) => skill.id))} into one skill called ${merge.name}.`,
       "Copy request",
     ),
   ),
@@ -141,14 +141,14 @@ ${block("Needs a look", "Skills that came back after a merge, and copies that ha
   ...back.map(({ old, skill }) =>
     card(
       [`<p><code>${text(old.id)}</code></p>`, `<p>It was merged into <code>${text(skill.id)}</code>, and an update brought it back. Both can now be used for the same request.</p>`],
-      `Use the skills-manager skill: ${old.id} came back after an update. Check what's new in it, add that to ${skill.id}, and point it there again.`,
+      `Use the skills-merger skill: ${old.id} came back after an update. Check what's new in it, add that to ${skill.id}, and point it there again.`,
       "Copy request",
     ),
   ),
   ...different.map((skill) =>
     card(
       [`<p><code>${text(skill.id)}</code></p>`, `<p>There are ${skill.copies.length + 1} copies of it that aren't the same: ${[skill, ...skill.copies].map((copy) => `<code>${text(show(copy.path))}</code>`).join(" and ")}.</p>`],
-      `Use the skills-manager skill: compare the copies of ${skill.id} and tell me which one to keep.`,
+      `Use the skills-merger skill: compare the copies of ${skill.id} and tell me which one to keep.`,
       "Copy request",
     ),
   ),
@@ -156,7 +156,7 @@ ${block("Needs a look", "Skills that came back after a merge, and copies that ha
 ${block(
   "Already merged",
   "The old names still work: each one leads to the merged skill.",
-  merged.map((skill) => card([sum(skill.mergedFrom, skill.id)], `Use the skills-manager skill to undo the merge of ${skill.id}.`, "Copy undo request")),
+  merged.map((skill) => card([sum(skill.mergedFrom, skill.id)], `Use the skills-merger skill to undo the merge of ${skill.id}.`, "Copy undo request")),
 )}
 <section class="block library" aria-label="All skills">
 <nav class="types" aria-label="Types">${groups.map((group, i) => `<a href="#${slug(group.name, i)}">${text(group.name)} <span>${group.skills.length}</span></a>`).join("")}</nav>

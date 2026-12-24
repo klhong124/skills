@@ -1,4 +1,4 @@
-// Runs the scripts of skills-reminder and skills-manager on made-up projects in temporary folders.
+// Runs the scripts of skills-reminder and skills-merger on made-up projects in temporary folders.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { find, isMergedAway, listSkills, match, overlaps, readFrontmatter } from "../skills/skills-manager/scripts/list-skills.mjs";
+import { find, isMergedAway, listSkills, match, overlaps, readFrontmatter } from "../skills/skills-merger/scripts/list-skills.mjs";
 
-const scripts = join(dirname(fileURLToPath(import.meta.url)), "..", "skills", "skills-manager", "scripts");
+const scripts = join(dirname(fileURLToPath(import.meta.url)), "..", "skills", "skills-merger", "scripts");
 const temporary = realpathSync(mkdtempSync(join(tmpdir(), "skills-test-")));
 after(() => rmSync(temporary, { recursive: true, force: true }));
 
@@ -223,7 +223,7 @@ test("panel: groups, wildcards, merges, and what needs a look", () => {
   for (const heading of ["Letters &#38; words <span>3", "Tax <span>1", "Money <span>1", "Not sorted yet <span>1"]) assert.ok(html.includes(`<h2>${heading}</span></h2>`), heading);
   assert.ok(html.includes("Use when &#60;b&#62;bold&#60;/b&#62; &#38; &#34;quoted&#34;."));
   assert.ok(!html.includes("<b>bold</b>"));
-  assert.ok(html.includes('data-copy="Use the skills-manager skill to merge one and two into one skill called both."'));
+  assert.ok(html.includes('data-copy="Use the skills-merger skill to merge one and two into one skill called both."'));
   assert.doesNotMatch(html, /(src|href)="(https?:)?\/\//, "the page loads nothing from the internet");
 
   // After the merge, an update brings `one` back.
@@ -232,7 +232,7 @@ test("panel: groups, wildcards, merges, and what needs a look", () => {
   assert.match(panel({ types: [{ name: "All", skills: ["both", "one", "three", "loose", "money:*"] }] }).out, /Came back after an update: one, merged into both/);
   const later = readFileSync(page, "utf8");
   assert.ok(later.includes("Needs a look"));
-  assert.ok(later.includes('data-copy="Use the skills-manager skill to undo the merge of both."'));
+  assert.ok(later.includes('data-copy="Use the skills-merger skill to undo the merge of both."'));
 
   assert.match(panel("{ nope").out, /Can't read/);
   assert.match(panel({ types: { All: ["one"] } }).out, /are lists of/);

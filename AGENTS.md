@@ -16,7 +16,7 @@ Ryan's own skills are in `skills/`. The recommended skills by other people are l
 - Write plain, short sentences in British English. Leave out what an agent does well without being told: try the task in a fresh session without the skill first, then with it.
 - This repository is public. Leave out people, companies, hosts, keys, IDs and facts from private projects.
 - The components in `assets/` are the ones that run on ryankwan.dev, so change both.
-- `list-skills.mjs` is in both `skills-reminder` and `skills-manager`, because each skill has to work on its own. Change both.
+- `list-skills.mjs` is in both `skills-reminder` and `skills-merger`, because each skill has to work on its own. Change both.
 - Add the skill to the README, then run `npm test`.
 
 ## When you recommend someone else's skill

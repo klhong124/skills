@@ -24,7 +24,7 @@ People install more skills than they can remember, and agents shorten or hide th
 
    It reads every full description, including those your own list shortened. It can't see skills from connected servers, so check your own list for those. Without Node, go through your own list and open the `SKILL.md` of any name that sounds close.
 
-2. **Choose at most three.** A skill fits when you would make, check or word something differently with it than without it. A shared word isn't enough. When you aren't sure, offer it: one question costs the user less than a skill they forgot. When two do the same job, offer the better one, and mention that `skills-manager` can merge them.
+2. **Choose at most three.** A skill fits when you would make, check or word something differently with it than without it. A shared word isn't enough. When you aren't sure, offer it: one question costs the user less than a skill they forgot. When two do the same job, offer the better one, and mention that `skills-merger` can merge them.
 
 3. **If nothing fits, start the work** and don't mention skills.
 

@@ -25,7 +25,7 @@ Add `-g` to install them for every project on your computer, and run it again to
 | [`vault-memory`](skills/vault-memory) | An assistant that remembers, in notes you own. |
 | [`ticket-to-review`](skills/ticket-to-review) | From ticket to reviewed code, with nothing lost in chat. |
 | [`skills-reminder`](skills/skills-reminder) | Finds the skills you forgot you installed, and asks before using them. |
-| [`skills-manager`](skills/skills-manager) | See every skill you have on one page, and merge the ones that do the same job. |
+| [`skills-merger`](skills/skills-merger) | See every skill you have on one page, and merge the ones that do the same job. |
 
 An agent opens `skills-reminder` only when it thinks of it. To make sure it runs, add this line to your project's `AGENTS.md`, or to `~/.claude/CLAUDE.md` for every project:
 

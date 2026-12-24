@@ -1,10 +1,10 @@
 ---
-name: skills-manager
+name: skills-merger
 description: Use when the user wants to see, sort or tidy up their installed skills, asks for a skills panel, or says that two skills do the same job. Also when merging skills into one, undoing a merge, or when an update brings back a skill that was merged before.
 license: MIT
 ---
 
-# Skills Manager
+# Skills Merger
 
 Shows every installed skill on one page, grouped by type, and turns skills that do the same job into one. The old names keep working, because each of them leads to the merged skill.
 

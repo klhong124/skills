@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { readFrontmatter } from "../skills/skills-manager/scripts/list-skills.mjs";
+import { readFrontmatter } from "../skills/skills-merger/scripts/list-skills.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
@@ -66,5 +66,5 @@ test("the installer asks for every skill, at the listed version, and passes flag
 });
 
 test("both copies of list-skills.mjs are the same", () => {
-  assert.equal(read("skills/skills-reminder/scripts/list-skills.mjs"), read("skills/skills-manager/scripts/list-skills.mjs"));
+  assert.equal(read("skills/skills-reminder/scripts/list-skills.mjs"), read("skills/skills-merger/scripts/list-skills.mjs"));
 });
