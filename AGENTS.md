@@ -1,6 +1,6 @@
 # Working with this library
 
-Ryan's own skills are in `skills/`. The skills by other people that he recommends are listed in `package.json` and `README.md`, and stay in their authors' repositories.
+Ryan's own skills are in `skills/`. The recommended skills by other people are listed in `package.json` and `README.md`, and stay in their authors' repositories.
 
 ## When someone asks you to install everything
 

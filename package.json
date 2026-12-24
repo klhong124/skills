@@ -2,7 +2,7 @@
   "name": "klhong124-skills",
   "version": "1.0.0",
   "private": true,
-  "description": "Ryan Kwan's skills for AI coding agents, plus the ones he recommends.",
+  "description": "Ryan Kwan's skills for AI coding agents, plus recommended ones by other people.",
   "license": "MIT",
   "repository": "github:klhong124/skills",
   "type": "module",
