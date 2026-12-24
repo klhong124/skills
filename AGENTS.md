@@ -17,7 +17,7 @@ Ryan's own skills are in `skills/`. The recommended skills by other people are l
 - This repository is public. Leave out people, companies, hosts, keys, IDs and facts from private projects.
 - The components in `assets/` are the ones that run on ryankwan.dev, so change both.
 - `list-skills.mjs` is in both `skills-reminder` and `skills-merger`, because each skill has to work on its own. Change both.
-- Add the skill to the README, then run `npm test`.
+- Add the skill to the README with a link to its page, `https://ryankwan.dev/skills/<name>`, then run `npm test`.
 
 ## When you recommend someone else's skill
 
@@ -28,3 +28,5 @@ Ryan's own skills are in `skills/`. The recommended skills by other people are l
 ## Publishing
 
 `main` is live, because installs read from it. Push only what Ryan approved.
+
+[ryankwan.dev/skills](https://ryankwan.dev/skills) shows its own copy of this library, so a push here doesn't change it. After you push a change to a skill or to the README's tables, offer to bring the site up to date: in `klhong124/klhong124`, run `npm run sync:skills`, then `npm test`. The test fails if a new skill has no preview there yet, or if a component differs from the one in the Showcase. Put it live only after Ryan has approved it.
