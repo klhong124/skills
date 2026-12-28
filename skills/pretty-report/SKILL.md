@@ -1,6 +1,6 @@
 ---
 name: pretty-report
-description: Use at every reply to the user, even a one-line answer, in a project that has a board (Linear, Jira, GitHub Issues or ticket files) or a wiki. Open it before you look anything up. It covers questions such as "why do we do this?" and "how does this work?", a ticket you start, finish or get stuck on, a decision you need, a status update, and "next". Also when a screen needs something the API doesn't offer yet.
+description: Use at every reply to the user, even a one-line answer, in a project that has a board (Linear, Jira, GitHub Issues or ticket files) or a wiki. Open it before you look anything up. It covers questions such as "why do we do this?" and "how does this work?", a ticket you start, finish or get stuck on, a decision you need, a status update, "next", and whether this session is finished and safe to archive. Also when a screen needs something the API doesn't offer yet.
 license: MIT
 ---
 
@@ -24,7 +24,10 @@ The whole reply is these lines, in this order:
 - **Blockers:** <None, the ticket to wait for, or the question you're waiting on>
 - **Wiki:** [Page name](page-link) updated
 
-**Next**
+**Next / Safe to archive**
+
+- **Completed:** No
+- **Safe to archive:** No — <the remaining next steps or blockers, a few words>
 
 - ⭐ [ABC-125](ticket-link) (S)
 - [ABC-131](ticket-link) (M)
@@ -37,19 +40,26 @@ Write it as plain Markdown, not in a code block, so the links work. Keep the bla
 | Ticket | The size is XS, S, M, L or XL, never hours. For the parent, open it and count its sub-tickets: done, out of all of them. Without a parent, stop after the size. |
 | Progress | How far this session is, not the status of the ticket. See below. |
 | Checks | Every check the project has. ✅ passed: you ran it and saw it pass. ❌ failed: also when it failed before you came. ⛔ blocked: it can't run here. ⚪ not run. |
-| Next | One to three tickets worth doing now, from the board or from what you found. If yours has no ticket, create one. Each is only a link and a size, with ⭐ on the one to do first. When the user says "next", start that one ticket. If it gets stuck, report that and stop: every other ticket waits for its own "next". |
+| Next / Safe to archive | Whether this session is completed, and whether it is safe to archive. Then one to three tickets worth doing now, from the board or from what you found. If yours has no ticket, create one. Each is only a link and a size, with ⭐ on the one to do first. When the user says "next", start that one ticket. If it gets stuck, report that and stop: every other ticket waits for its own "next". See below. |
 
 - The ticket says what it is about, so you don't.
 - Every line stays. One with nothing to say gets "None", or "No change" for the wiki.
 
 A question that belongs to no ticket gets the same report without the ticket line, with the answer as the Result. Next still needs the board, so open it before you answer. The project's rules (`AGENTS.md`, `CLAUDE.md`) say where it is.
 
+### Next / Safe to archive
+
+1. **Completed** is Yes only when every task in this session is done, so the progress bar is 100%. Otherwise it is No.
+2. **Safe to archive** is Yes only when this session is completed, any work is committed and pushed, this report is written, and nothing is left to do here. Write `Yes — finished, committed, pushed and reported, with nothing left in this session.`
+3. When it is not safe, write No and name what remains: the pending tasks, a failed check, work that isn't committed or pushed, or a blocker. Tickets listed for later leave it safe.
+4. The tickets under Next stay, also when the session is safe to archive.
+
 ### The progress bar
 
 1. **Count the tasks** the user has given you in this session, one for each result they asked for. Your own steps don't count, and neither do the tickets under Next. A question you answered is a done task. A task the user dropped no longer counts.
 2. **Done** means finished and checked. Everything else is pending, also what waits for the user's answer or approval.
 3. **The percentage** is done out of all tasks, rounded down. The bar has ten blocks, one `█` for every full 10%, and `░` for the rest: 2 of 3 is `██████░░░░` **66%**.
-4. With nothing pending, write `██████████` **100%** · 3 done.
+4. With nothing pending, write `██████████` **100%** · 3 done. Completed is then Yes.
 
 ## Questions
 
@@ -85,5 +95,5 @@ A deadline or a demo isn't a request for a mock-up. Build a stand-in only when t
 
 ## Before you send it
 
-- Your reply starts with the first line of the report and ends with Next, and no question is left in its text that a pop-up could have asked. A note before or after it repeats the report, or belongs in Review or in a comment on the ticket.
+- Your reply starts with the first line of the report and ends with Next / Safe to archive, and no question is left in its text that a pop-up could have asked. A note before or after it repeats the report, or belongs in Review or in a comment on the ticket.
 - Every ticket number in it is a link, also in the middle of a sentence.
