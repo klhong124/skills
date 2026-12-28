@@ -30,6 +30,8 @@ Add `-g` to install them for every project on your computer, and run it again to
 | [`holiday-mode`](skills/holiday-mode) | Go away, and come back to a prioritised report and safe fixes. | [Page](https://ryankwan.dev/skills/holiday-mode) |
 | [`skills-reminder`](skills/skills-reminder) | Finds the skills you forgot you installed, and asks before using them. | [Page](https://ryankwan.dev/skills/skills-reminder) |
 | [`skills-merger`](skills/skills-merger) | See every skill you have on one page, and merge the ones that do the same job. | [Page](https://ryankwan.dev/skills/skills-merger) |
+| [`pretty-pr`](skills/pretty-pr) | A pull request the reviewer can understand without leaving the page. | [Page](https://ryankwan.dev/skills/pretty-pr) |
+| [`create-ask-ai`](skills/create-ask-ai) | An Ask AI assistant with keys on the server and live context from read-only tools. | [Page](https://ryankwan.dev/skills/create-ask-ai) |
 
 An agent opens `skills-reminder` only when it thinks of it. To make sure it runs, add this line to your project's `AGENTS.md`, or to `~/.claude/CLAUDE.md` for every project:
 
